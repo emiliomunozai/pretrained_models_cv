@@ -17,7 +17,7 @@ dependencies = [
     "Pillow>=10.0",
     "requests>=2.28",
     "ultralytics>=8.3",
-    # same torch constraint, GPU-only source
+    # CPU build by default; use --group gpu for CUDA
     "torch>=2.0",
     "torchvision>=0.26.0",
 ]
@@ -29,9 +29,9 @@ dev = [
     "ruff>=0.4",
     "ipykernel",
 ]
-
-graphs = [
-    "scikit-learn>=1.8.0",
+gpu = [
+    "torch>=2.0",
+    "torchvision>=0.26.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -43,5 +43,9 @@ url = "https://download.pytorch.org/whl/cu128"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu128" }
-torchvision = { index = "pytorch-cu128" }
+torch = [
+    { index = "pytorch-cu128", group = "gpu" },
+]
+torchvision = [
+    { index = "pytorch-cu128", group = "gpu" },
+]

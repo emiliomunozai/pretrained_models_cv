@@ -26,8 +26,14 @@ images/               # Sample images (auto-downloaded on first run)
 
 ## Setup
 
+### CPU only
 ```bash
 uv sync
+```
+
+### GPU (CUDA 12.8)
+```bash
+uv sync --group gpu
 ```
 
 Then open either notebook:
