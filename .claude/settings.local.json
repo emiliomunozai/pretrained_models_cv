@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(New-Item -ItemType File -Path \"C:\\\\Users\\\\EMILIO\\\\Desktop\\\\Unversidad de la Sabana \\(Profesor\\)\\\\Semestre 4\\\\pretrained_models\\\\src\\\\__init__.py\" -Force)",
+      "Bash(Out-Null)",
+      "Bash(Write-Output \"done\")",
+      "Bash(python _gen_notebooks.py)",
+      "Bash(python -c \"import json; nb=json.load\\(open\\('yolo_workshop.ipynb',encoding='utf-8'\\)\\); print\\('YOLO cells:', len\\(nb['cells']\\)\\); nb=json.load\\(open\\('sam_workshop.ipynb',encoding='utf-8'\\)\\); print\\('SAM cells :', len\\(nb['cells']\\)\\)\")",
+      "Bash(del _gen_notebooks.py)",
+      "Bash(uv sync *)"
+    ]
+  }
+}
